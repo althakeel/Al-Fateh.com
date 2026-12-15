@@ -223,7 +223,7 @@ export default async function RootLayout({
         suppressHydrationWarning
       >
         {/* ==================================
-            GOOGLE ADS TRACKING
+            GOOGLE TAG MANAGER AND GOOGLE ADS
         ================================== */}
 
         <Script
@@ -232,6 +232,10 @@ export default async function RootLayout({
         >
           {`
             window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              'gtm.start': Date.now(),
+              event: 'gtm.js'
+            });
 
             function gtag(){
               window.dataLayer.push(arguments);
@@ -242,6 +246,12 @@ export default async function RootLayout({
             gtag('config', 'AW-18514851490');
           `}
         </Script>
+
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PMS9JS3Z"
+          strategy="afterInteractive"
+          async
+        />
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18514851490"
