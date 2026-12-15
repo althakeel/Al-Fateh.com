@@ -48,6 +48,9 @@ const cairo = Cairo({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: {
+    google: "NEe_9KwlfXYeaPHAkrOBMd_Ao5A_k7UQPQrvmODvIsc",
+  },
 
   title: {
     default: siteConfig.title,
