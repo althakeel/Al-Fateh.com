@@ -177,54 +177,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   routes.push(createRoute("/contact", 0.9));
 
-  // ======================================
-  // 8. LOCALIZATION AND HREFLANG
-  // ======================================
+// ========================================
+// 8. LOCALIZED SITEMAP ENTRIES
+// ========================================
 
-  const localizedEntries: MetadataRoute.Sitemap =
-    routes.flatMap(({ hasArabic, ...route }) => {
-      const path = new URL(route.url).pathname;
+const localizedEntries: MetadataRoute.Sitemap =
+  routes.flatMap(({ hasArabic, ...route }) => {
+    const path = new URL(route.url).pathname;
 
-      const en = new URL(
-        getLocalizedPathname(path, "en"),
-        siteConfig.url
-      ).href;
-
-      const ar = new URL(
-        getLocalizedPathname(path, "ar"),
-        siteConfig.url
-      ).href;
-
-      const languages = hasArabic
-        ? {
-            en,
-            ar,
-            "x-default": en,
-          }
-        : {
-            en,
-            "x-default": en,
-          };
-
-      return [...locales]
-        .filter(
-          (locale) =>
-            locale === "en" ||
-            (locale === "ar" && hasArabic)
-        )
-        .sort(
-          (a, b) =>
-            Number(a !== "en") -
-            Number(b !== "en")
-        )
-        .map((locale) => ({
-          ...route,
-          url: locale === "ar" ? ar : en,
-          alternates: {
-            languages,
-          },
-        }));
-    });
+    return [...locales]
+      .filter(
+        (locale) =>
+          locale === "en" ||
+          (locale === "ar" && hasArabic)
+      )
+      .sort(
+        (a, b) =>
+          Number(a !== "en") -
+          Number(b !== "en")
+      )
+      .map((locale) => ({
+        ...route,
+        url: new URL(
+          getLocalizedPathname(path, locale),
+          siteConfig.url
+        ).href,
+      }));
+  });
 
   // ======================================
   // 9. REMOVE DUPLICATE URLS
