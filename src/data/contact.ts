@@ -18,5 +18,5 @@ export const contact = {
     embedSrc:
       "https://www.google.com/maps?q=Al+FATEH+Consultation+Services%2C+25.2139552%2C55.278056&z=17&output=embed",
   },
-  website: "https://efateh.com",
+ website: "https://www.efateh.com",
 } as const; 
