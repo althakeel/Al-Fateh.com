@@ -3,28 +3,28 @@ export const homepageSeo = {
   "en": {
     "hero": {
       "eyebrow": "Business Services & Advisory · Dubai · UAE",
-      "titleStart": "Leading Accounting Firm in Dubai",
-      "titleEnd": "for Business Growth",
-      "description": "At Al Fateh, we help you manage your business growth across tax, accounting, cost control and business advisory. Know where your money goes and make better business decisions."
+      "titleStart": "Leading Accounting & Bookkeeping",
+      "titleEnd": "Firm in Dubai",
+      "description": "At Al Fateh, we help you manage your business growth across tax, accounting, bookkeeping, cost control and business advisory. Know where your money goes and make better business decisions."
     },
     "about": {
       "heading": "Your Accounting & Advisory Service Partner in Dubai",
       "paragraphs": [
-        "Al Fateh is a Dubai-based accounting and advisory firm serving businesses across the UAE.",
+        "Al Fateh is a Dubai-based accounting and bookkeeping advisory firm serving businesses across the UAE.",
         "We help businesses to keep more of what they earn through smart Corporate Tax planning, reliable accounting outsourcing.",
         "Our team provides clear financial advice and practical support to help your business grow."
       ]
     },
     "approach": {
       "heading": "Leading Financial Consultancy in Dubai",
-      "description": "We help businesses through smart Corporate Tax planning, reliable accounting outsourcing and strategic business advisory."
+      "description": "We help businesses through smart Corporate Tax planning, reliable accounting and bookkeeping outsourcing and strategic business advisory."
     },
     "services": {
       "heading": "Our Business and Advisory Services",
       "description": "Explore our four core services, designed to support your financial and business needs.",
       "cards": {
         "/services/accounting-services": {
-          "title": "Accounting Services",
+          "title": "Accounting and Bookkeeping Services",
           "description": "Keep your books up to date and gain a clear view of your finances. Get help with accounts, tax, costs and business plans."
         },
         "/services/feasibility-studies-consultancy": {
@@ -64,14 +64,14 @@ export const homepageSeo = {
       "heading": "A trusted Business and Financial partner in UAE",
       "paragraphs": [
         "From our Dubai office, we help businesses across the UAE understand their finances, control costs and plan for growth.",
-        "Our accounting consultants offer support with corporate tax, outsourced accounting, cost control and business advisory, within applicable UAE rules."
+        "Our accounting and bookkeeping consultants offer support with corporate tax, outsourced accounting, cost control and business advisory, within applicable UAE rules."
       ]
     },
     "faqHeading": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "What accounting and advisory services does Al Fateh offer in Dubai?",
-        "answer": "Al Fateh provides accounting and advisory services in Dubai, including bookkeeping, corporate tax support, cost control, feasibility studies, maritime consultancy and AI consultancy. Our team helps businesses manage their finances, assess opportunities and plan for growth. Financial Reporting & Finance Operations"
+        "question": "What accounting and bookkeeping services does Al Fateh offer in Dubai?",
+        "answer": "Al Fateh provides accounting and bookkeeping services in Dubai, including bookkeeping, corporate tax support, cost control, feasibility studies, maritime consultancy and AI consultancy. Our team helps businesses manage their finances, assess opportunities and plan for growth."
       },
       {
         "question": "How do I choose the right accounting firm in Dubai?",
@@ -122,28 +122,28 @@ export const homepageSeo = {
   "ar": {
     "hero": {
       "eyebrow": "خدمات الأعمال والاستشارات · دبي · الإمارات",
-      "titleStart": "شركة محاسبة رائدة في دبي",
-      "titleEnd": "لنمو أعمالك",
-      "description": "في الفاتح، نساعدك على إدارة نمو أعمالك من خلال خدمات الضرائب والمحاسبة وضبط التكاليف واستشارات الأعمال. تعرّف على أوجه إنفاق أموالك واتخذ قرارات أفضل لأعمالك."
+      "titleStart": "شركة رائدة للمحاسبة ومسك الدفاتر",
+      "titleEnd": "في دبي",
+      "description": "في الفاتح، نساعدك على إدارة نمو أعمالك من خلال خدمات الضرائب والمحاسبة ومسك الدفاتر وضبط التكاليف واستشارات الأعمال. تعرّف على أوجه إنفاق أموالك واتخذ قرارات أفضل لأعمالك."
     },
     "about": {
       "heading": "شريكك في خدمات المحاسبة والاستشارات في دبي",
       "paragraphs": [
-        "الفاتح شركة محاسبة واستشارات مقرها دبي، تخدم الشركات في جميع أنحاء دولة الإمارات العربية المتحدة.",
+        "الفاتح شركة استشارية متخصصة في المحاسبة ومسك الدفاتر، مقرها دبي وتخدم الشركات في جميع أنحاء دولة الإمارات العربية المتحدة.",
         "نساعد الشركات على الاحتفاظ بمزيد من أرباحها عبر التخطيط الفعّال لضريبة الشركات وخدمات المحاسبة الخارجية الموثوقة.",
         "يقدم فريقنا مشورة مالية واضحة ودعماً عملياً يساعد على نمو أعمالك."
       ]
     },
     "approach": {
       "heading": "استشارات مالية رائدة في دبي",
-      "description": "نساعد الشركات من خلال التخطيط الفعّال لضريبة الشركات، وخدمات المحاسبة الخارجية الموثوقة، والاستشارات الاستراتيجية للأعمال."
+      "description": "نساعد الشركات من خلال التخطيط الفعّال لضريبة الشركات، وخدمات المحاسبة ومسك الدفاتر الخارجية الموثوقة، والاستشارات الاستراتيجية للأعمال."
     },
     "services": {
       "heading": "خدماتنا للأعمال والاستشارات",
       "description": "تعرّف على خدماتنا الأساسية الأربع، المصممة لتلبية احتياجاتك المالية والتجارية.",
       "cards": {
         "/services/accounting-services": {
-          "title": "الخدمات المحاسبية",
+          "title": "خدمات المحاسبة ومسك الدفاتر",
           "description": "حافظ على تحديث سجلاتك المحاسبية واحصل على رؤية واضحة لوضعك المالي. استفد من الدعم في الحسابات والضرائب والتكاليف وخطط الأعمال."
         },
         "/services/feasibility-studies-consultancy": {
@@ -183,7 +183,7 @@ export const homepageSeo = {
       "heading": "شريك موثوق للأعمال والاستشارات المالية في الإمارات",
       "paragraphs": [
         "من مكتبنا في دبي، نساعد الشركات في جميع أنحاء الإمارات على فهم أوضاعها المالية وضبط التكاليف والتخطيط للنمو.",
-        "يقدم مستشارونا في المحاسبة الدعم في ضريبة الشركات والمحاسبة الخارجية وضبط التكاليف واستشارات الأعمال، وفقاً للقواعد المعمول بها في دولة الإمارات."
+        "يقدم مستشارونا في المحاسبة ومسك الدفاتر الدعم في ضريبة الشركات والمحاسبة الخارجية وضبط التكاليف واستشارات الأعمال، وفقاً للقواعد المعمول بها في دولة الإمارات."
       ]
     },
     "faqHeading": "الأسئلة الشائعة",
@@ -197,8 +197,8 @@ export const homepageSeo = {
     ],
     "faq": [
       {
-        "question": "ما خدمات المحاسبة والاستشارات التي تقدمها الفاتح في دبي؟",
-        "answer": "تقدم الفاتح خدمات المحاسبة والاستشارات في دبي، بما في ذلك مسك الدفاتر ودعم ضريبة الشركات وضبط التكاليف ودراسات الجدوى والاستشارات البحرية واستشارات الذكاء الاصطناعي. يساعد فريقنا الشركات على إدارة شؤونها المالية وتقييم الفرص والتخطيط للنمو. التقارير المالية والعمليات المالية"
+        "question": "ما خدمات المحاسبة ومسك الدفاتر التي يقدمها الفاتح في دبي؟",
+        "answer": "يقدم الفاتح خدمات المحاسبة ومسك الدفاتر في دبي، بما في ذلك مسك الدفاتر ودعم ضريبة الشركات وضبط التكاليف ودراسات الجدوى والاستشارات البحرية واستشارات الذكاء الاصطناعي. يساعد فريقنا الشركات على إدارة شؤونها المالية وتقييم الفرص والتخطيط للنمو."
       },
       {
         "question": "كيف أختار شركة المحاسبة المناسبة في دبي؟",

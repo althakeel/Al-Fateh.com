@@ -55,6 +55,7 @@ export const accountingSeo: Record<Locale, AccountingCopy> = {
           {
             "heading": "Financial Reporting & Finance Operations",
             "points": [
+              "Financial statement and expert report preparation",
               "Monthly financial and management reports",
               "Cash flow and working capital tracking",
               "Finance system and process improvements",
@@ -242,7 +243,11 @@ export const accountingSeo: Record<Locale, AccountingCopy> = {
       },
       {
         "question": "What financial reporting services does Al Fateh provide?",
-        "answer": "We provide monthly management accounts, financial reports, cash flow tracking and working capital insights. Our team also supports finance process and system improvements within the agreed scope."
+        "answer": "At Al Fateh, we provide financial statement preparation, monthly management reports, cash flow monitoring, and expert financial reports. We also help businesses understand their working capital and financial position. Our team provides clear financial insights to help businesses make better and more informed decisions."
+      },
+      {
+        "question": "Does Al Fateh prepare financial expert reports?",
+        "answer": "Yes. Al Fateh assists with financial expert report preparation based on business records, financial data and the agreed scope of work."
       },
       {
         "question": "How can corporate tax consultants in Dubai help my business?",
@@ -356,6 +361,7 @@ export const accountingSeo: Record<Locale, AccountingCopy> = {
           {
             "heading": "التقارير المالية والعمليات المالية",
             "points": [
+              "إعداد القوائم المالية وتقارير الخبرة المالية",
               "التقارير المالية والإدارية الشهرية",
               "متابعة التدفقات النقدية ورأس المال العامل",
               "تحسين الأنظمة والإجراءات المالية",
@@ -543,7 +549,11 @@ export const accountingSeo: Record<Locale, AccountingCopy> = {
       },
       {
         "question": "ما خدمات التقارير المالية التي تقدمها الفاتح؟",
-        "answer": "نقدم الحسابات الإدارية الشهرية والتقارير المالية ومتابعة التدفقات النقدية ورؤى حول رأس المال العامل. كما يدعم فريقنا تحسين العمليات والأنظمة المالية ضمن النطاق المتفق عليه."
+        "answer": "في الفاتح، نقدم خدمات إعداد القوائم المالية والتقارير الإدارية الشهرية ومتابعة التدفقات النقدية وتقارير الخبرة المالية. كما نساعد الشركات على فهم رأس مالها العامل ووضعها المالي. ويقدم فريقنا رؤى مالية واضحة لمساعدة الشركات على اتخاذ قرارات أفضل وأكثر استنارة."
+      },
+      {
+        "question": "هل يعدّ الفاتح تقارير الخبرة المالية؟",
+        "answer": "نعم. يساعد الفاتح في إعداد تقارير الخبرة المالية استناداً إلى سجلات الأعمال والبيانات المالية ونطاق العمل المتفق عليه."
       },
       {
         "question": "كيف يمكن لمستشاري ضريبة الشركات في دبي مساعدة أعمالي؟",

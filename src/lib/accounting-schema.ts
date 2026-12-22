@@ -18,7 +18,7 @@ export function accountingServiceJsonLd(locale: Locale) {
   ];
   const [outsourced, corporate, cost, business] = copy.sections;
   const subservices = [
-    { fragment: "outsourced-accounting", name: outsourced.heading, description: outsourced.intro },
+    { fragment: "outsourced-accounting", name: outsourced.heading, description: outsourced.intro + " " + outsourced.groups.flatMap(group => group.points ?? []).join("; ") + "." },
     { fragment: "corporate-tax-advisory", name: corporate.heading, description: corporate.intro + " " + corporate.note },
     { fragment: "vat-advisory", name: copy.schema.vatName, description: copy.schema.vatDescription },
     { fragment: "cost-accounting", name: cost.heading, description: cost.intro },
