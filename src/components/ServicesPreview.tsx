@@ -2,6 +2,7 @@
 
 import { getLocalizedPathname, type Locale } from "@/lib/i18n";
 import { translate } from "@/lib/translations";
+import { homepageSeo } from "@/data/homepage-seo";
 
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -14,10 +15,13 @@ import IconTile from "./IconTile";
 interface ServicesPreviewProps {
   limit?: number;
   locale?: Locale;
+  homepage?: boolean;
 }
 
-export default function ServicesPreview({ limit, locale = "en" }: ServicesPreviewProps) {
+export default function ServicesPreview({ limit, locale = "en", homepage = false }: ServicesPreviewProps) {
   const previewServices = limit ? visibleServices.slice(0, limit) : visibleServices;
+  const copy = homepageSeo[locale].services;
+  const cards: Record<string, { title: string; description: string }> = copy.cards;
 
   return (
     <section className="section-glass py-12 lg:py-16">
@@ -27,10 +31,10 @@ export default function ServicesPreview({ limit, locale = "en" }: ServicesPrevie
             <p className="eyebrow text-accent-600">{translate(locale, "At Your Service")}</p>
             <div className="accent-bar mt-4" />
             <h2 className="mt-3 text-2xl font-bold leading-[1.1] tracking-tight text-ink sm:text-3xl lg:text-4xl">
-              {translate(locale, "Four core service lines")}
+              {homepage ? copy.heading : translate(locale, "Four core service lines")}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-mute sm:text-lg">
-              {translate(locale, "Corporate tax, outsourced finance, cost control and market advisory sit under Accounting. With them: feasibility studies, maritime consultancy, and innovation.")}
+              {homepage ? copy.description : translate(locale, "Corporate tax, outsourced finance, cost control and market advisory sit under Accounting. With them: feasibility studies, maritime consultancy, and innovation.")}
             </p>
           </Reveal>
           <Reveal delay={120}>
@@ -48,6 +52,7 @@ export default function ServicesPreview({ limit, locale = "en" }: ServicesPrevie
           {previewServices.map((service, index) => {
             const num = String(index + 1).padStart(2, "0");
             const Icon = serviceIconByTitle[service.title] ?? serviceIcons[index % serviceIcons.length];
+            const card = homepage ? cards[servicePath(service.title)] : undefined;
 
             return (
               <Link
@@ -75,10 +80,10 @@ export default function ServicesPreview({ limit, locale = "en" }: ServicesPrevie
                     {translate(locale, "Practice /")} {num}
                   </p>
                   <h3 className="mt-4 text-lg font-bold tracking-tight text-ink">
-                    {translate(locale, service.title)}
+                    {card?.title ?? translate(locale, service.title)}
                   </h3>
-                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-mute">
-                    {translate(locale, service.description)}
+                  <p className={`mt-3 flex-1 text-sm leading-relaxed text-mute ${homepage ? "" : "line-clamp-3"}`}>
+                    {card?.description ?? translate(locale, service.description)}
                   </p>
                 </div>
               </Link>

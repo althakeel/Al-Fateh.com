@@ -1,18 +1,17 @@
 import { getLocalizedPathname, type Locale } from "@/lib/i18n";
+import { homepageSeo } from "@/data/homepage-seo";
 import { translate } from "@/lib/translations";
 import Link from "next/link";
 import HeroMediaSlideshow from "@/components/HeroMediaSlideshow";
 import {
   ArrowRight,
   ArrowUpRight,
-  LayoutGrid,
-  Earth,
-  Users,
   Zap,
   Award,
 } from "lucide-react";
 
 export default function Hero({ locale = "en" }: { locale?: Locale }) {
+  const copy = homepageSeo[locale];
   return (
     <section className="relative overflow-hidden bg-frost pt-28 pb-8 lg:pt-32 lg:pb-10">
       <div className="pointer-events-none absolute inset-0 pattern-nodes opacity-40" />
@@ -37,7 +36,7 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                 <span className="relative h-1.5 w-1.5 rounded-full bg-accent-500" />
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
-                {translate(locale, "Business Services & Advisory · Dubai · UAE")}
+                {copy.hero.eyebrow}
               </span>
             </div>
 
@@ -46,13 +45,13 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                 className="hero-reveal inline-block"
                 style={{ ["--hero-delay" as string]: "0.16s" }}
               >
-                {translate(locale, "Keep More")}
+                {copy.hero.titleStart}
               </span>{" "}
               <span
                 className="hero-reveal inline-block"
                 style={{ ["--hero-delay" as string]: "0.3s" }}
               >
-                <span className="hero-accent-text">{translate(locale, "of What You Earn.")}</span>
+                <span className="hero-accent-text">{copy.hero.titleEnd}</span>
               </span>
             </h1>
 
@@ -60,7 +59,7 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
               className="hero-reveal mt-5 max-w-lg text-base leading-relaxed text-mute sm:text-lg"
               style={{ ["--hero-delay" as string]: "0.56s" }}
             >
-              {translate(locale, "A practical finance partner for business growth across tax, accounting, cost control and business advisory.")}
+              {copy.hero.description}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -82,33 +81,6 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
               </Link>
             </div>
 
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-2.5 sm:gap-3">
-              {[
-                { value: "4", label: "Service Lines", icon: LayoutGrid },
-                { value: "UAE", label: "Based in Dubai", icon: Earth },
-                { value: "Practical", label: "Tailored Support", icon: Users },
-              ].map((stat, i) => {
-                const Icon = stat.icon;
-                return (
-                  <div
-                    key={stat.label}
-                    className="motion-card hero-stat relative border border-platinum bg-ivory px-3 py-3.5 shadow-luxe sm:px-4"
-                    style={{ ["--hero-delay" as string]: `${0.88 + i * 0.1}s` }}
-                  >
-                    <Icon
-                      className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-accent-500"
-                      strokeWidth={1.75}
-                    />
-                    <p className="text-lg font-bold tracking-tight text-ink sm:text-xl">
-                      {translate(locale, stat.value)}
-                    </p>
-                    <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-mute sm:text-[10px]">
-                      {translate(locale, stat.label)}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
           <div className="relative lg:col-span-6">
@@ -155,42 +127,6 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                 </div>
               </div>
 
-              <div className="hero-float absolute bottom-5 left-5 max-w-[220px]">
-                <div
-                  className="hero-overlay-card-alt"
-                  style={{ ["--hero-delay" as string]: "1.2s" }}
-                >
-                  <div className="flex overflow-hidden border border-platinum/80 bg-ivory/95 shadow-luxe backdrop-blur-sm">
-                    <span className="w-1 shrink-0 bg-accent-500" />
-                    <div className="px-2.5 py-2">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
-                        
-                      </p>
-                      <p className="mt-1.5 text-sm font-bold text-ink">
-                        {translate(locale, "Four service lines")}
-                      </p>
-                      <ul className="mt-2 space-y-1 text-[11px] leading-snug text-mute">
-                        <li className="flex gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-500" />
-                          {translate(locale, "Accounting Services")}
-                        </li>
-                        <li className="flex gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-500" />
-                          {translate(locale, "Feasibility Studies Consultancy")}
-                        </li>
-                        <li className="flex gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-500" />
-                          {translate(locale, "Maritime Consultancy")}
-                        </li>
-                        <li className="flex gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-500" />
-                          {translate(locale, "Innovation & Artificial Intelligence")}
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

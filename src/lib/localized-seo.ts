@@ -7,9 +7,9 @@ import { translate } from "@/lib/translations";
 // English SEO metadata overrides.
 const englishSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Accounting & Bookkeeping Consultancy Advisory | Financial Business Services Dubai",
+    title: "Accounting & Bookkeeping Consultancy Advisory | Financial Services Dubai",
     description:
-      "Al FATEH Advisory helps UAE businesses grow through accounting, Bookkeeping, financial consulting, feasibility studies, maritime advisory and AI consultancy. Enquire Today.",
+      "Al Fateh Advisory helps UAE businesses grow through accounting, Bookkeeping, financial consulting, feasibility studies, maritime advisory and AI consultancy. Enquire Today.",
   },
 
   "/services/accounting-services": {

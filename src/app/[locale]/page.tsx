@@ -10,10 +10,12 @@ import ServicesPreview from "@/components/ServicesPreview";
 import HomeExpertisePreview from "@/components/HomeExpertisePreview";
 import HomeWhyUsPreview from "@/components/HomeWhyUsPreview";
 import HomeRegionalFocus from "@/components/HomeRegionalFocus";
+import HomeFaq from "@/components/HomeFaq";
+import { homepageSeo } from "@/data/homepage-seo";
 import HomeAnimatedBackdrop from "@/components/HomeAnimatedBackdrop";
 import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/data/site";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -28,14 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/",
     image: "/images/studio/Home page(new).png",
     imageAlt: "Business partners collaborating across finance and technology",
-    keywords: [
-      "corporate tax advisory Dubai",
-      "outsourced finance UAE",
-      "cost control advisory",
-      "business strategy advisory",
-      "Al FATEH business services",
-      "keep more of what you earn",
-    ],
+    keywords: homepageSeo[locale].keywords,
   });
 }
 
@@ -44,6 +39,7 @@ export default async function Home({ params }: PageProps) {
   return (
     <div className="relative overflow-hidden">
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }], locale)} />
+      <JsonLd data={faqJsonLd(homepageSeo[locale].faq)} />
       <HomeAnimatedBackdrop />
       <div className="relative z-10">
         <Hero locale={locale} />
@@ -51,10 +47,11 @@ export default async function Home({ params }: PageProps) {
         <StatsStrip locale={locale} />
         <AboutPreview locale={locale} />
         <HomeValues locale={locale} />
-        <ServicesPreview locale={locale} />
+        <ServicesPreview locale={locale} homepage />
         <HomeExpertisePreview locale={locale} />
         <HomeWhyUsPreview locale={locale} />
         <HomeRegionalFocus locale={locale} />
+        <HomeFaq locale={locale} />
       </div>
     </div>
   );

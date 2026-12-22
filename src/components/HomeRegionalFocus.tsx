@@ -1,4 +1,5 @@
 import { getLocalizedPathname, type Locale } from "@/lib/i18n";
+import { homepageSeo } from "@/data/homepage-seo";
 import { translate } from "@/lib/translations";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { Gem } from "lucide-react";
 import Reveal from "./Reveal";
 
 export default function HomeRegionalFocus({ locale = "en" }: { locale?: Locale }) {
+  const copy = homepageSeo[locale];
   return (
     <section className="section-glass py-12 lg:py-16">
       <div className="container-x">
@@ -31,13 +33,13 @@ export default function HomeRegionalFocus({ locale = "en" }: { locale?: Locale }
             <p className="eyebrow text-accent-600">{translate(locale, "Regional Focus")}</p>
             <div className="accent-bar mt-4" />
             <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl">
-              {translate(locale, "A trusted UAE business partner")}
+              {copy.regional.heading}
             </h2>
             <p className="mt-6 text-base leading-relaxed text-mute sm:text-lg">
-              {translate(locale, "From Al Saqr Business Tower we help businesses turn financial complexity into clarity, protect profits, unlock opportunities and grow sustainably.")}
+              {copy.regional.paragraphs[0]}
             </p>
             <p className="mt-5 text-base leading-relaxed text-mute sm:text-lg">
-              {translate(locale, "The work covers corporate tax, outsourced accounting, cost control and business advisory, within applicable UAE rules.")}
+              {copy.regional.paragraphs[1]}
             </p>
 
             <Link href={getLocalizedPathname("/contact", locale)} className="btn-primary glow-accent mt-8">

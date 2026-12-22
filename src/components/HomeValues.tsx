@@ -1,4 +1,5 @@
 import { type Locale } from "@/lib/i18n";
+import { homepageSeo } from "@/data/homepage-seo";
 import { translate } from "@/lib/translations";
 import { Lightbulb, Users, HeartHandshake, Award } from "lucide-react";
 import Reveal from "./Reveal";
@@ -26,14 +27,18 @@ const values = [
 ];
 
 export default function HomeValues({ locale = "en" }: { locale?: Locale }) {
+  const copy = homepageSeo[locale];
   return (
     <section className="py-12 lg:py-16">
       <div className="container-x">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-accent-600">{translate(locale, "Our Approach")}</p>
           <div className="accent-bar mt-4" />
+          <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            {copy.approach.heading}
+          </h2>
           <p className="mt-6 text-base leading-relaxed text-mute sm:text-lg">
-            {translate(locale, "To help businesses keep more of what they earn through smart Corporate Tax planning, reliable accounting outsourcing and strategic business advisory.")}
+            {copy.approach.description}
           </p>
         </Reveal>
 

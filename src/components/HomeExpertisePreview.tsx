@@ -1,4 +1,5 @@
 import { getLocalizedPathname, type Locale } from "@/lib/i18n";
+import { homepageSeo } from "@/data/homepage-seo";
 import { translate } from "@/lib/translations";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -7,25 +8,9 @@ import Reveal from "./Reveal";
 import RevealStagger from "./RevealStagger";
 import IconTile from "./IconTile";
 
-const areas = [
-  {
-    title: "Construction & Contracting",
-    description:
-      "Project costing and budget control, including materials, labor, subcontractors, and budget-versus-actual monitoring.",
-  },
-  {
-    title: "Hospitals & Healthcare Facilities",
-    description:
-      "Departmental cost analysis, operating expense monitoring, and service-line profitability.",
-  },
-  {
-    title: "Medical Clinics & Dental Centers",
-    description:
-      "Cost per consultation and treatment, consumables, and profitability by service or specialty.",
-  },
-];
 
 export default function HomeExpertisePreview({ locale = "en" }: { locale?: Locale }) {
+  const copy = homepageSeo[locale];
   return (
     <section className="section-glass py-12 lg:py-16">
       <div className="container-x">
@@ -34,8 +19,11 @@ export default function HomeExpertisePreview({ locale = "en" }: { locale?: Local
             <p className="eyebrow text-accent-600">{translate(locale, "Our Expertise")}</p>
             <div className="accent-bar mt-4" />
             <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              {translate(locale, "Industry Solutions")}
+              {copy.expertise.heading}
             </h2>
+            <p className="mt-4 text-base leading-relaxed text-mute sm:text-lg">
+              {copy.expertise.description}
+            </p>
           </Reveal>
           <Reveal delay={120}>
             <Link
@@ -49,7 +37,7 @@ export default function HomeExpertisePreview({ locale = "en" }: { locale?: Local
         </div>
 
         <RevealStagger className="mt-12 grid gap-5 lg:grid-cols-3">
-          {areas.map((area, index) => {
+          {copy.expertise.cards.map((area, index) => {
             const num = String(index + 1).padStart(2, "0");
 
             return (
@@ -65,8 +53,8 @@ export default function HomeExpertisePreview({ locale = "en" }: { locale?: Local
                   <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-mute">
                     {translate(locale, "Focus /")} {num}
                   </p>
-                  <h3 className="mt-4 text-lg font-bold text-ink">{translate(locale, area.title)}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-mute">{translate(locale, area.description)}</p>
+                  <h3 className="mt-4 text-lg font-bold text-ink">{area.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-mute">{area.description}</p>
                 </div>
               </div>
             );

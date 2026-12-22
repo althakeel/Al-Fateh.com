@@ -1,11 +1,13 @@
 import { getLocalizedPathname, type Locale } from "@/lib/i18n";
+import { homepageSeo } from "@/data/homepage-seo";
 import { translate } from "@/lib/translations";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, MapPin } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import Reveal from "./Reveal";
 
 export default function AboutPreview({ locale = "en" }: { locale?: Locale }) {
+  const copy = homepageSeo[locale];
   return (
     <section className="section-glass py-12 lg:py-16">
       <div className="container-x">
@@ -21,29 +23,19 @@ export default function AboutPreview({ locale = "en" }: { locale?: Locale }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-carbon/40 via-transparent to-transparent" />
             </div>
-            <div className="corp-card motion-card !absolute -bottom-5 -right-3 hidden px-5 py-4 sm:block lg:-right-6">
-              <span className="icon-tile-accent-solid mb-3 inline-flex h-9 w-9 rounded-sm">
-                <MapPin size={16} strokeWidth={1.75} aria-hidden />
-              </span>
-              <p className="text-2xl font-bold tracking-tight text-brand-700">{translate(locale, "UAE")}</p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
-                {translate(locale, "Based in Dubai")}
-              </p>
-            </div>
           </Reveal>
 
           <Reveal direction="right" delay={120} className="order-1 lg:order-2 lg:col-span-7">
             <p className="eyebrow text-accent-600">{translate(locale, "About Us")}</p>
             <div className="accent-bar mt-4" />
             <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-              {translate(locale, "A practical finance partner for business growth")}
+              {copy.about.heading}
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-mute sm:text-lg">
-              {translate(locale, "To help businesses keep more of what they earn through smart Corporate Tax planning, reliable accounting outsourcing and strategic business advisory.")}
-            </p>
-            <p className="mt-5 text-base leading-relaxed text-mute sm:text-lg">
-              {translate(locale, "Practical, tailored support that helps businesses understand their numbers, manage obligations, control costs and make better decisions.")}
-            </p>
+            {copy.about.paragraphs.map((paragraph, index) => (
+              <p key={paragraph} className={`text-base leading-relaxed text-mute sm:text-lg ${index === 0 ? "mt-6" : "mt-5"}`}>
+                {paragraph}
+              </p>
+            ))}
 
             <Link
               href={getLocalizedPathname("/about", locale)}
