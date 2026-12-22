@@ -21,13 +21,13 @@ const englishSeo: Record<string, { title: string; description: string }> = {
   "/services/feasibility-studies-consultancy": {
     title: "Business & Financial Feasibility Study Consultants Services in Dubai",
     description:
-      "Make informed investment decisions with Al fateh - Top rated Financial advisory in Dubai. Financial feasibility studies cover market research, project costs, risks and expected returns.",
+      "Al Fateh offers financial feasibility study services in Dubai for businesses to make informed investment decisions, covering market research, project costs, risks and expected returns across the UAE.",
   },
 
   "/services/maritime-consultancy": {
     title: "Maritime Consultancy Services And Shipping Business Advisory Dubai",
     description:
-      "Get advises on shipping businesses on commercial strategy, risk management, operational efficiency and maritime market positioning with Al Fateh Financial Advisory in Dubai, UAE.",
+      "Get advice on shipping businesses on commercial strategy, risk management, operational efficiency and maritime market positioning with Al Fateh Financial Advisory in Dubai, UAE.",
   },
 
   "/services/innovation-and-artificial-intelligence-consultancy": {

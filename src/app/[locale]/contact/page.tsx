@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { advisoryPageJsonLd } from "@/lib/remaining-seo-schema";
+import { remainingPages } from "@/data/remaining-page-seo";
+import { Breadcrumbs } from "@/components/SeoPageSections";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -32,17 +34,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ContactPage({ params }: PageProps) {
   const locale = requireLocale((await params).locale);
+  const copy = remainingPages[locale].contact;
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ], locale)}
-      />
+      <JsonLd data={advisoryPageJsonLd(locale, "contact")} />
       <PageHero
-        eyebrow={translate(locale, "Contact Us")}
-        title={translate(locale, "Lets Get In Touch!")}
+        breadcrumb={<Breadcrumbs locale={locale} names={copy.breadcrumb} />}
+        eyebrow={copy.hero.tagline}
+        title={copy.hero.heading}
+        description={copy.hero.description}
         image="/images/studio/Corporate Tax (bg) new.jpg"
         imageAlt={translate(locale, "Corporate tax documents and financial records on a desk")}
         imagePosition="object-center"

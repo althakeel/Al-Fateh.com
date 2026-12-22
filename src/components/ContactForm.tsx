@@ -37,6 +37,8 @@ import {
 } from "lucide-react";
 
 import { contact } from "@/data/contact";
+import { remainingPages } from "@/data/remaining-page-seo";
+import { ProcessCards, SectionHeading } from "./SeoPageSections";
 import { services } from "@/data/services";
 import Reveal from "./Reveal";
 
@@ -359,12 +361,7 @@ export default function ContactForm({ locale = "en" }: { locale?: Locale }) {
 
   const errorMessageClass = "mt-1.5 text-xs text-red-600";
 
-  const nextSteps = [
-    "We review your request",
-    "We schedule an initial consultation",
-    "We define the advisory scope",
-    "We propose the engagement approach",
-  ];
+  const processCopy = remainingPages[locale].contact;
 
   const currentNationalLength = formData.phone
     ? getNationalDigits(formData.phone, phoneCountry).length
@@ -841,23 +838,14 @@ export default function ContactForm({ locale = "en" }: { locale?: Locale }) {
               </ul>
             </div>
 
-            <div className="bg-carbon px-6 py-7 text-white sm:px-8 sm:py-8">
-              <p className="eyebrow text-accent-400">{translate(locale, "What Happens Next")}</p>
-              <ol className="mt-6 space-y-4">
-                {nextSteps.map((step, index) => (
-                  <li key={step} className="flex items-start gap-4">
-                    <span className="pt-0.5 text-[12px] font-semibold tracking-[0.08em] text-accent-400">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm leading-relaxed text-white/85">
-                      {translate(locale, step)}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+
           </Reveal>
         </div>
+
+        <section className="mt-14 border-t border-platinum pt-12 lg:mt-20">
+          <SectionHeading heading={processCopy.stepsHeading} />
+          <ProcessCards steps={processCopy.steps} />
+        </section>
 
         <Reveal className="mt-14 overflow-hidden border border-platinum">
           <iframe

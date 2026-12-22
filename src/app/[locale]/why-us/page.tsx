@@ -3,9 +3,11 @@ import { createLocalizedMetadata } from "@/lib/localized-seo";
 import { requireLocale } from "@/lib/route-locale";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import WhyUs from "@/components/WhyUs";
+import { WhyUsSeoContent } from "@/components/SeoAdvisoryPages";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { advisoryPageJsonLd } from "@/lib/remaining-seo-schema";
+import { remainingPages } from "@/data/remaining-page-seo";
+import { Breadcrumbs } from "@/components/SeoPageSections";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -32,23 +34,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function WhyUsPage({ params }: PageProps) {
   const locale = requireLocale((await params).locale);
+  const copy = remainingPages[locale].whyUs;
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Why Us", path: "/why-us" },
-        ], locale)}
-      />
+      <JsonLd data={advisoryPageJsonLd(locale, "whyUs")} />
       <PageHero
-        eyebrow={translate(locale, "Why Al FATEH")}
-        title={translate(locale, "What Clients Can Expect")}
-        description={translate(locale, "Engagement outputs are tailored to the agreed scope and client requirements.")}
+        breadcrumb={<Breadcrumbs locale={locale} names={copy.breadcrumb} />}
+        eyebrow={copy.hero.tagline}
+        title={copy.hero.heading}
+        description={copy.hero.description}
         image="/images/studio/Strategic Advice(new).png"
         imageAlt={translate(locale, "Business strategy chart under review")}
         imagePosition="object-center"
       />
-      <WhyUs locale={locale} />
+      <WhyUsSeoContent locale={locale} />
     </>
   );
 }

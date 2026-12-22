@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 interface PageHeroProps {
+  breadcrumb?: ReactNode;
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
@@ -16,6 +17,7 @@ interface PageHeroProps {
 }
 
 export default function PageHero({
+  breadcrumb,
   eyebrow,
   title,
   description,
@@ -49,6 +51,7 @@ export default function PageHero({
               hasImage ? "lg:ms-auto lg:max-w-lg xl:max-w-xl" : ""
             }`}
           >
+            {breadcrumb && <div className="mb-5">{breadcrumb}</div>}
             {eyebrow && (
               <div className="animate-fade-up flex items-center gap-3">
                 <span className="h-0.5 w-8 bg-accent-500" />

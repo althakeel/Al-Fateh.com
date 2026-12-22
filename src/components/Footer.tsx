@@ -6,6 +6,8 @@ import Logo from "@/components/Logo";
 import { contact } from "@/data/contact";
 import { navKeys, navLinks } from "@/data/navigation";
 import Reveal from "./Reveal";
+import AccountingFooterCopy, { AdvisoryFooterButtonLabel } from "./AccountingFooterCopy";
+import { accountingSeo } from "@/data/accounting-seo";
 
 export default function Footer({ locale = "en" }: { locale?: Locale }) {
   const { nav } = getTranslations(locale);
@@ -25,21 +27,23 @@ export default function Footer({ locale = "en" }: { locale?: Locale }) {
                 <span className="h-px w-10 bg-accent-500" />
                 <p className="eyebrow text-accent-400">{translate(locale, "Advisory Enquiries")}</p>
               </div>
-              <h2 className="mt-5 max-w-2xl text-3xl font-bold leading-[1.02] tracking-tight text-white sm:text-4xl lg:text-[3.2rem]">
-                {translate(locale, "Begin a conversation with the Al FATEH advisory team.")}
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-                {translate(locale, "A practical finance partner for business growth across corporate tax, outsourced accounting, cost control and business advisory.")}
-              </p>
+              <AccountingFooterCopy
+                locale={locale}
+                regular={{
+                  heading: translate(locale, "Begin a conversation with the Al FATEH advisory team."),
+                  description: translate(locale, "A practical finance partner for business growth across corporate tax, outsourced accounting, cost control and business advisory."),
+                }}
+                accounting={accountingSeo[locale].final}
+              />
             </div>
 
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <Link href={getLocalizedPathname("/contact", locale)} className="btn-primary glow-accent group">
-                {translate(locale, "Request Consultation")}
+                <AdvisoryFooterButtonLabel locale={locale} kind="primary" fallback={translate(locale, "Request Consultation")} />
                 <ArrowRight className="rtl:rotate-180 h-4 w-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </Link>
               <Link href={getLocalizedPathname("/services", locale)} className="btn-outline-light group">
-                {translate(locale, "Explore Services")}
+                <AdvisoryFooterButtonLabel locale={locale} kind="secondary" fallback={translate(locale, "Explore Services")} />
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
