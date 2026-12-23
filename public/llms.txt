@@ -1,0 +1,55 @@
+# Al FATEH Advisory
+
+> Al FATEH Advisory is a Dubai-based accounting, bookkeeping, financial consultancy and business advisory firm serving businesses across the United Arab Emirates.
+
+Official website: https://www.efateh.com
+Languages: English and Arabic
+Location: Dubai, United Arab Emirates
+
+## Company Information
+
+- [Homepage](https://www.efateh.com/en)
+- [About Al FATEH](https://www.efateh.com/en/about)
+- [Our Services](https://www.efateh.com/en/services)
+- [Our Expertise](https://www.efateh.com/en/expertise)
+- [Why Choose Al FATEH](https://www.efateh.com/en/why-us)
+- [Contact Us](https://www.efateh.com/en/contact)
+
+## Accounting and Advisory Services
+
+- [Accounting and Bookkeeping Services](https://www.efateh.com/en/services/accounting-services): Outsourced accounting, bookkeeping, corporate tax, VAT support, financial reporting and cost control.
+- [Feasibility Studies Consultancy](https://www.efateh.com/en/services/feasibility-studies-consultancy): Commercial and financial feasibility assessments, investment analysis and market research.
+- [Maritime Consultancy](https://www.efateh.com/en/services/maritime-consultancy): Maritime business advisory, commercial strategy, risk management and operational support.
+- [Innovation and Artificial Intelligence Consultancy](https://www.efateh.com/en/services/innovation-and-artificial-intelligence-consultancy): AI strategy, business innovation and technology implementation advisory.
+
+## Industry Expertise
+
+- Construction and contracting
+- Healthcare and hospitals
+- Medical clinics and dental centers
+- Hospitality
+- Automotive
+- Retail
+- Manufacturing
+
+## Publications
+
+- [Accounting, Tax and Business Insights](https://www.efateh.com/en/blog)
+
+## Arabic Website
+
+- [Arabic Homepage](https://www.efateh.com/ar)
+- [About Al FATEH](https://www.efateh.com/ar/about)
+- [Our Services](https://www.efateh.com/ar/services)
+- [Accounting and Bookkeeping Services](https://www.efateh.com/ar/services/accounting-services)
+- [Feasibility Studies Consultancy](https://www.efateh.com/ar/services/feasibility-studies-consultancy)
+- [Maritime Consultancy](https://www.efateh.com/ar/services/maritime-consultancy)
+- [Innovation and Artificial Intelligence Consultancy](https://www.efateh.com/ar/services/innovation-and-artificial-intelligence-consultancy)
+- [Industry Expertise](https://www.efateh.com/ar/expertise)
+- [Why Choose Us](https://www.efateh.com/ar/why-us)
+- [Blogs](https://www.efateh.com/ar/blog)
+- [Contact Us](https://www.efateh.com/ar/contact)
+
+## Optional
+
+- [XML Sitemap](https://www.efateh.com/sitemap.xml)
