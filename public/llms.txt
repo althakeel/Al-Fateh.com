@@ -1,55 +1,56 @@
-# Al FATEH Advisory
+# Al Fateh Advisory
 
-> Al FATEH Advisory is a Dubai-based accounting, bookkeeping, financial consultancy and business advisory firm serving businesses across the United Arab Emirates.
+> Al Fateh Advisory Accounting & Bookkeeping L.L.C is a Dubai-based business and financial advisory firm supporting organisations across the UAE. Its four core service lines are accounting and bookkeeping, feasibility studies, maritime consultancy, and innovation and artificial intelligence consultancy.
 
-Official website: https://www.efateh.com
-Languages: English and Arabic
-Location: Dubai, United Arab Emirates
+- Website: https://www.efateh.com/en
+- Enquiries: info@efateh.com
+- Telephone: +971 52 804 6699
+- Additional telephone: +971 50 994 0318
+- Office: Al Saqr Business Tower, Sheikh Zayed Road, Dubai, UAE
+- Consultation: https://www.efateh.com/en/contact
+- Sitemap: https://www.efateh.com/sitemap.xml
+- Content reviewed: 23 December 2026
+- Business focus: Dubai and the United Arab Emirates
+- Website languages: English and Arabic
 
-## Company Information
+## Company and consultation
 
-- [Homepage](https://www.efateh.com/en)
-- [About Al FATEH](https://www.efateh.com/en/about)
-- [Our Services](https://www.efateh.com/en/services)
-- [Our Expertise](https://www.efateh.com/en/expertise)
-- [Why Choose Al FATEH](https://www.efateh.com/en/why-us)
-- [Contact Us](https://www.efateh.com/en/contact)
+- [Home](https://www.efateh.com/en): Business and service overview.
+- [About Al Fateh](https://www.efateh.com/en/about): Company profile and advisory approach.
+- [Why Choose Al Fateh](https://www.efateh.com/en/why-us): Service approach, financial clarity and client support.
+- [Contact](https://www.efateh.com/en/contact): Consultation requests and contact information.
 
-## Accounting and Advisory Services
+## Business and financial advisory services
 
-- [Accounting and Bookkeeping Services](https://www.efateh.com/en/services/accounting-services): Outsourced accounting, bookkeeping, corporate tax, VAT support, financial reporting and cost control.
-- [Feasibility Studies Consultancy](https://www.efateh.com/en/services/feasibility-studies-consultancy): Commercial and financial feasibility assessments, investment analysis and market research.
-- [Maritime Consultancy](https://www.efateh.com/en/services/maritime-consultancy): Maritime business advisory, commercial strategy, risk management and operational support.
-- [Innovation and Artificial Intelligence Consultancy](https://www.efateh.com/en/services/innovation-and-artificial-intelligence-consultancy): AI strategy, business innovation and technology implementation advisory.
+- [All Services](https://www.efateh.com/en/services): Overview of the four core service lines.
+- [Accounting and Bookkeeping Services](https://www.efateh.com/en/services/accounting-services): Outsourced accounting, bookkeeping, financial reporting, financial statement support, financial expert reports, VAT and corporate tax advisory, cost accounting and business advisory.
+- [Feasibility Studies Consultancy](https://www.efateh.com/en/services/feasibility-studies-consultancy): Market research, financial feasibility analysis, risk assessment and business planning.
+- [Maritime Consultancy](https://www.efateh.com/en/services/maritime-consultancy): Maritime strategy, risk and process improvement, operational planning and business development.
+- [Innovation and Artificial Intelligence Consultancy](https://www.efateh.com/en/services/innovation-and-artificial-intelligence-consultancy): AI strategy, assessment of business needs, implementation planning and support.
 
-## Industry Expertise
+## Industry expertise
 
-- Construction and contracting
-- Healthcare and hospitals
-- Medical clinics and dental centers
-- Hospitality
-- Automotive
-- Retail
-- Manufacturing
+- [Expertise](https://www.efateh.com/en/expertise): Industry-specific accounting, cost analysis and profitability support. Sectors include construction, healthcare, medical and dental clinics, automotive, hospitality, retail, distribution and manufacturing.
 
-## Publications
+## Business insights
 
-- [Accounting, Tax and Business Insights](https://www.efateh.com/en/blog)
+- [Blog](https://www.efateh.com/en/blog): Articles about UAE accounting, tax, finance and business advisory.
 
-## Arabic Website
+## Arabic website
 
-- [Arabic Homepage](https://www.efateh.com/ar)
-- [About Al FATEH](https://www.efateh.com/ar/about)
-- [Our Services](https://www.efateh.com/ar/services)
-- [Accounting and Bookkeeping Services](https://www.efateh.com/ar/services/accounting-services)
-- [Feasibility Studies Consultancy](https://www.efateh.com/ar/services/feasibility-studies-consultancy)
-- [Maritime Consultancy](https://www.efateh.com/ar/services/maritime-consultancy)
-- [Innovation and Artificial Intelligence Consultancy](https://www.efateh.com/ar/services/innovation-and-artificial-intelligence-consultancy)
-- [Industry Expertise](https://www.efateh.com/ar/expertise)
-- [Why Choose Us](https://www.efateh.com/ar/why-us)
-- [Blogs](https://www.efateh.com/ar/blog)
-- [Contact Us](https://www.efateh.com/ar/contact)
+- [الرئيسية](https://www.efateh.com/ar)
+- [من نحن](https://www.efateh.com/ar/about)
+- [خدماتنا](https://www.efateh.com/ar/services)
+- [خدمات المحاسبة ومسك الدفاتر](https://www.efateh.com/ar/services/accounting-services)
+- [استشارات دراسات الجدوى](https://www.efateh.com/ar/services/feasibility-studies-consultancy)
+- [الاستشارات البحرية](https://www.efateh.com/ar/services/maritime-consultancy)
+- [استشارات الابتكار والذكاء الاصطناعي](https://www.efateh.com/ar/services/innovation-and-artificial-intelligence-consultancy)
+- [مجالات خبرتنا](https://www.efateh.com/ar/expertise)
+- [لماذا تختارنا](https://www.efateh.com/ar/why-us)
+- [المدونة](https://www.efateh.com/ar/blog)
+- [تواصل معنا](https://www.efateh.com/ar/contact)
 
 ## Optional
 
-- [XML Sitemap](https://www.efateh.com/sitemap.xml)
+- [Expanded service and publication overview](https://www.efateh.com/llms-full.txt): More detailed service context and selected article links.
+- [XML Sitemap](https://www.efateh.com/sitemap.xml): Public URL discovery.
