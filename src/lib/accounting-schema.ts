@@ -32,7 +32,15 @@ export function accountingServiceJsonLd(locale: Locale) {
       {
         "@id": orgId,
         "@type": "AccountingService",
+        name: siteConfig.name,
         alternateName: "Al FATEH Advisory",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.address.street,
+          addressLocality: siteConfig.address.locality,
+          addressRegion: siteConfig.address.region,
+          addressCountry: siteConfig.address.country,
+        },
         contactPoint: contact.phones
           .filter((phone) => phone.href !== contact.phoneHref)
           .map((phone) => ({
