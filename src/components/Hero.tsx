@@ -41,6 +41,11 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
             </div>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl xl:text-[3.35rem]">
+              {locale === "en" ? (
+                `${copy.hero.titleStart} ${copy.hero.titleEnd}`
+              ) : (
+                <>
+
               <span
                 className="hero-reveal inline-block"
                 style={{ ["--hero-delay" as string]: "0.16s" }}
@@ -53,6 +58,8 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
               >
                 <span className="hero-accent-text">{copy.hero.titleEnd}</span>
               </span>
+                </>
+              )}
             </h1>
 
             <p
