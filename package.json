@@ -7,7 +7,10 @@
     "dev:clean": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "prebuild": "node scripts/generate-sitemap-routes.mjs",
+    "predev": "node scripts/generate-sitemap-routes.mjs",
+    "predev:clean": "node scripts/generate-sitemap-routes.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
