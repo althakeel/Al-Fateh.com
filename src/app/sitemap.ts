@@ -223,12 +223,6 @@ const localizedEntries: MetadataRoute.Sitemap =
       .map((locale) => ({
         ...route,
         url: languages[locale],
-        alternates: {
-          languages: {
-            ...languages,
-            "x-default": languages.en,
-          },
-        },
       }));
   });
 
