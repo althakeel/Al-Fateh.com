@@ -1,8 +1,9 @@
+import { staticSitemapRoutes } from "@/data/sitemap-routes.generated";
 
 import type { MetadataRoute } from "next";
 
 import { getLocalizedPathname, locales } from "@/lib/i18n";
-import { blogPosts, hasArabicBlogPost } from "@/data/blog";
+import { listPublishedBlogs } from "@/lib/blogs-server";
 
 import {
   type ServiceOffering,
@@ -95,7 +96,7 @@ function createRoute(
   return {
     url: new URL(path || "/", siteConfig.url).href,
     hasArabic,
-    changeFrequency: "daily",
+    changeFrequency: "weekly",
     priority,
   };
 }
@@ -104,20 +105,32 @@ function createRoute(
 // SITEMAP GENERATION
 // ========================================
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: LocalizedRoute[] = [];
+
+  for (const path of staticSitemapRoutes) {
+    const priority =
+      path === "/" ? 1.0 :
+      path === "/services" || path === "/contact" ? 0.9 :
+      0.8;
+
+    routes.push(createRoute(path, priority));
+  }
 
   // ======================================
   // 1. HOMEPAGE
   // ======================================
 
-  routes.push(createRoute("/", 1.0));
+
 
   // ======================================
   // 2. OUR SERVICES
   // ======================================
 
-  routes.push(createRoute("/services", 0.9));
+
 
   // Individual service pages
   // Automatically follows visibleServices.
@@ -136,46 +149,54 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 3. ABOUT US
   // ======================================
 
-  routes.push(createRoute("/about", 0.8));
+
 
   // ======================================
   // 4. EXPERTISE
   // ======================================
 
-  routes.push(createRoute("/expertise", 0.8));
+
 
   // ======================================
   // 5. WHY US
   // ======================================
 
-  routes.push(createRoute("/why-us", 0.8));
+
 
   // ======================================
   // 6. BLOGS
   // ======================================
 
-  routes.push(createRoute("/blog", 0.8));
+
 
   // Individual blog articles
   // Automatically follows blogPosts.
 
-  for (const post of blogPosts) {
-    if (!post.slug) continue;
+  const publishedBlogs = await listPublishedBlogs();
 
-    routes.push(
-      createRoute(
-        `/blog/${encodeURIComponent(post.slug)}`,
-        0.7,
-        hasArabicBlogPost(post)
-      )
+  for (const post of publishedBlogs) {
+    if (!post.slug || !post.title?.trim()) continue;
+
+    const route = createRoute(
+      `/blog/${encodeURIComponent(post.slug)}`,
+      0.7,
+      Boolean(post.titleAr?.trim())
     );
+
+    const timestamp = post.updatedAt || post.publishedAt || post.createdAt;
+
+    if (Number.isFinite(timestamp) && timestamp > 0) {
+      route.lastModified = new Date(timestamp);
+    }
+
+    routes.push(route);
   }
 
   // ======================================
   // 7. CONTACT US
   // ======================================
 
-  routes.push(createRoute("/contact", 0.9));
+
 
 // ========================================
 // 8. LOCALIZED SITEMAP ENTRIES
@@ -185,27 +206,34 @@ const localizedEntries: MetadataRoute.Sitemap =
   routes.flatMap(({ hasArabic, ...route }) => {
     const path = new URL(route.url).pathname;
 
+    const languages = Object.fromEntries(
+      [...locales]
+        .filter((locale) => locale === "en" || hasArabic)
+        .map((locale) => [
+          locale,
+          new URL(
+            getLocalizedPathname(path, locale),
+            siteConfig.url
+          ).href,
+        ])
+    );
+
     return [...locales]
-      .filter(
-        (locale) =>
-          locale === "en" ||
-          (locale === "ar" && hasArabic)
-      )
-      .sort(
-        (a, b) =>
-          Number(a !== "en") -
-          Number(b !== "en")
-      )
+      .filter((locale) => locale === "en" || hasArabic)
       .map((locale) => ({
         ...route,
-        url: new URL(
-          getLocalizedPathname(path, locale),
-          siteConfig.url
-        ).href,
+        url: languages[locale],
+        alternates: {
+          languages: {
+            ...languages,
+            "x-default": languages.en,
+          },
+        },
       }));
   });
 
-  // ======================================
+  // ========================================
+
   // 9. REMOVE DUPLICATE URLS
   // ======================================
 
