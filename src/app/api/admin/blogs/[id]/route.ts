@@ -58,7 +58,7 @@ export async function PATCH(
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
-      error.code === 11000;
+      (error.code === 11000 || error.code === "23505");
 
     return Response.json(
       {

@@ -28,7 +28,7 @@ export async function GET(request: Request) {
 
   // Database errors are handled separately
   try {
-    console.log("[BLOGS API] Connecting to MongoDB...");
+    console.log("[BLOGS API] Connecting to database...");
 
     const blogs = await listAdminBlogs();
 
@@ -42,13 +42,13 @@ export async function GET(request: Request) {
       blogs,
     });
   } catch (error) {
-    console.error("[BLOGS API] MongoDB error:", error);
+    console.error("[BLOGS API] database error:", error);
 
     return Response.json(
       {
         success: false,
         message:
-          "Unable to load blogs. Check MongoDB configuration and server logs.",
+          "Unable to load blogs. Check database configuration and server logs.",
       },
       { status: 500 }
     );
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
-      error.code === 11000;
+      (error.code === 11000 || error.code === "23505");
 
     if (isDuplicate) {
       return Response.json(

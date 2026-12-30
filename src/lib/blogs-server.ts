@@ -3,7 +3,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
-import { getMongoDb } from "@/lib/mongodb";
+import { supabaseBlogs } from "./supabase-blogs";
 
 import {
   type ManagedBlog,
@@ -13,8 +13,6 @@ import {
 } from "@/lib/blog-model";
 
 import { blogHtmlText, sanitizeBlogHtml } from "@/lib/blog-html";
-
-const COLLECTION = "blogs";
 
 type BlogInput = Pick<
   ManagedBlog,
@@ -186,32 +184,12 @@ function hasBody(html: string | undefined, sections: BlogSection[]) {
   );
 }
 
-async function collection() {
-  const db = await getMongoDb();
-  const blogs = db.collection<ManagedBlog>(COLLECTION);
-
-  await Promise.all([
-    blogs.createIndex({ slug: 1 }, { unique: true }),
-    blogs.createIndex({ id: 1 }, { unique: true }),
-    blogs.createIndex({ status: 1, publishedAt: -1 }),
-  ]);
-
-  return blogs;
-}
-
 export async function listAdminBlogs() {
-  const blogs = await collection();
-
-  return blogs
-    .find({})
-    .sort({ createdAt: -1 })
-    .toArray();
+  return (await supabaseBlogs().list()).sort((a, b) => b.createdAt - a.createdAt);
 }
 
 export async function listPublishedBlogs() {
-  const blogs = await collection();
-
-  const published = await blogs.find({ status: "published" }).toArray();
+  const published = await supabaseBlogs().list(true);
   return published.sort((a, b) => publicationTime(b) - publicationTime(a));
 }
 
@@ -222,9 +200,8 @@ function publicationTime(blog: ManagedBlog) {
 export async function getPublishedBlog(
   slug: string
 ) {
-  const blogs = await collection();
-
-  return blogs.findOne({
+  const store = supabaseBlogs();
+  return store.find({
     slug,
     status: "published",
   });
@@ -234,7 +211,7 @@ export async function createBlog(
   input: Record<string, unknown>,
   adminUid: string
 ) {
-  const blogs = await collection();
+  const store = supabaseBlogs();
   const data = normalizeInput(input);
   const now = Date.now();
 
@@ -249,7 +226,7 @@ export async function createBlog(
     updatedBy: adminUid,
   };
 
-  await blogs.insertOne(blog, { ignoreUndefined: true });
+  await store.insert(blog);
 
   return blog;
 }
@@ -259,9 +236,8 @@ export async function updateBlog(
   input: Record<string, unknown>,
   adminUid: string
 ) {
-  const blogs = await collection();
-
-  const existing = await blogs.findOne({ id });
+  const store = supabaseBlogs();
+  const existing = await store.find({ id });
 
   if (!existing) return null;
 
@@ -269,26 +245,15 @@ export async function updateBlog(
   if (input.contentHtml !== undefined) data.sections = existing.sections;
   if (input.contentHtmlAr !== undefined) data.sectionsAr = existing.sectionsAr;
   const now = Date.now();
-  const result = await blogs.findOneAndUpdate(
-    { id },
-    {
-      $set: {
-        ...data,
-        updatedAt: now,
-        updatedBy: adminUid,
-        ...(data.status === "published" && { publishedAt: existing.publishedAt || now }),
-      },
-    },
-    { returnDocument: "after" }
-  );
-
-  return result;
+  return store.update({
+    ...existing,
+    ...data,
+    updatedAt: now,
+    updatedBy: adminUid,
+    ...(data.status === "published" && { publishedAt: existing.publishedAt || now }),
+  });
 }
 
 export async function deleteBlog(id: string) {
-  const blogs = await collection();
-
-  const result = await blogs.deleteOne({ id });
-
-  return result.deletedCount > 0;
+  return supabaseBlogs().remove(id);
 }
